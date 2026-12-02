@@ -43,8 +43,34 @@
   </script>
 
   <style>
+    :root {
+      /* 8pt Spacing Scale */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 16px;
+      --space-4: 24px;
+      --space-5: 32px;
+      --space-6: 48px;
+      --space-7: 64px;
+      --space-8: 96px;
+
+      /* 60-30-10 Color System (WCAG AA Verified) */
+      --color-canvas: #fafafa;       /* 60% Dominant */
+      --color-surface: #ffffff;
+      --color-structure: #111827;    /* 30% Structural Dark */
+      --color-ink: #111827;
+      --color-muted: #4b5563;        /* >= 7:1 on light */
+      --color-accent: #b45309;       /* 10% Accent (5.02:1 w/ white) */
+      --color-accent-hover: #92400e; /* 7.15:1 w/ white */
+      --color-accent-light: #f59e0b; /* 8.7:1 on #111827 */
+    }
+
     html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', 'Poppins', ui-sans-serif, system-ui, sans-serif; }
+    body {
+      font-family: 'Inter', 'Poppins', ui-sans-serif, system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: rgba(180, 83, 9, 0.15);
+    }
     ::selection { background: #b45309; color: #fff; }
 
     /* ---- Scroll reveal ---- */
@@ -139,40 +165,40 @@
 <body class="bg-[#fafafa] min-h-screen text-[#111827] font-sans">
 
 <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
-<nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500 bg-transparent py-8">
-  <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
-    <a href="/" class="flex items-center gap-3">
+<nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500 bg-transparent py-4 md:py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center">
+    <a href="/" class="flex items-center gap-3 min-h-[44px]">
       <img src="images/profile-logo.jpg"
            alt="N And J Remodeling LLC Logo"
            class="w-10 h-10 object-cover rounded-sm border border-[#e5e7eb] shadow-sm" />
-      <span class="font-bold tracking-tight text-[#111827] hidden sm:block uppercase">N &amp; J <span class="text-slate-400 font-normal">REMODELING LLC</span></span>
+      <span class="font-bold tracking-tight text-[#111827] text-sm sm:text-base uppercase">N &amp; J <span class="text-[#4b5563] font-normal hidden sm:inline">REMODELING LLC</span></span>
     </a>
 
     <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-700">
-      <a href="#services" class="hover:text-[#b45309] transition-colors uppercase tracking-widest text-[10px] font-bold">Why Us</a>
-      <a href="#specialties" class="hover:text-[#b45309] transition-colors uppercase tracking-widest text-[10px] font-bold">Services</a>
-      <a href="#projects" class="hover:text-[#b45309] transition-colors uppercase tracking-widest text-[10px] font-bold">Projects</a>
-      <a href="#areas" class="hover:text-[#b45309] transition-colors uppercase tracking-widest text-[10px] font-bold">Service Areas</a>
-      <a href="/commercial" class="hover:text-[#b45309] transition-colors uppercase tracking-widest text-[10px] font-bold">Commercial</a>
-      <a href="#contact" class="hover:text-[#b45309] transition-colors uppercase tracking-widest text-[10px] font-bold">Contact</a>
-      <a href="#quote-form" class="bg-[#b45309] text-white px-5 py-2 rounded-sm text-[10px] font-bold uppercase tracking-widest hover:bg-[#d97706] transition-colors shadow-sm">Free Estimate</a>
+      <a href="#services" class="hover:text-[#b45309] transition-colors uppercase tracking-widest text-[11px] font-bold">Why Us</a>
+      <a href="#specialties" class="hover:text-[#b45309] transition-colors uppercase tracking-widest text-[11px] font-bold">Services</a>
+      <a href="#projects" class="hover:text-[#b45309] transition-colors uppercase tracking-widest text-[11px] font-bold">Projects</a>
+      <a href="#areas" class="hover:text-[#b45309] transition-colors uppercase tracking-widest text-[11px] font-bold">Service Areas</a>
+      <a href="/commercial" class="hover:text-[#b45309] transition-colors uppercase tracking-widest text-[11px] font-bold">Commercial</a>
+      <a href="#contact" class="hover:text-[#b45309] transition-colors uppercase tracking-widest text-[11px] font-bold">Contact</a>
+      <a href="#quote-form" class="bg-[#b45309] text-white px-5 py-2.5 rounded-sm text-[11px] font-bold uppercase tracking-widest hover:bg-[#92400e] transition-colors shadow-sm">Free Estimate</a>
     </div>
 
-    <button id="menu-toggle" class="md:hidden text-[#111827]" aria-label="Toggle menu" aria-expanded="false">
+    <button id="menu-toggle" class="md:hidden w-11 h-11 flex items-center justify-center -mr-2 text-[#111827] rounded-sm hover:bg-black/5 transition-colors" aria-label="Toggle menu" aria-expanded="false">
       <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
       <svg id="icon-close" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
     </button>
   </div>
 
   <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-[20px] border-b border-[#e5e7eb] overflow-hidden transition-all duration-300" style="height:0;opacity:0;">
-    <div class="px-6 py-8 flex flex-col gap-6 text-xl">
-      <a href="#services" class="mobile-link text-slate-700 hover:text-[#b45309] uppercase tracking-widest text-xs font-bold">Why Us</a>
-      <a href="#specialties" class="mobile-link text-slate-700 hover:text-[#b45309] uppercase tracking-widest text-xs font-bold">Services</a>
-      <a href="#projects" class="mobile-link text-slate-700 hover:text-[#b45309] uppercase tracking-widest text-xs font-bold">Projects</a>
-      <a href="#areas" class="mobile-link text-slate-700 hover:text-[#b45309] uppercase tracking-widest text-xs font-bold">Service Areas</a>
-      <a href="/commercial" class="mobile-link text-slate-700 hover:text-[#b45309] uppercase tracking-widest text-xs font-bold">Commercial</a>
-      <a href="#contact" class="mobile-link text-slate-700 hover:text-[#b45309] uppercase tracking-widest text-xs font-bold">Contact</a>
-      <a href="#quote-form" class="mobile-link text-center bg-[#b45309] text-white px-6 py-3 rounded-sm text-xs font-bold uppercase tracking-widest mt-4">Free Estimate</a>
+    <div class="px-6 py-6 flex flex-col gap-2">
+      <a href="#services" class="mobile-link min-h-[44px] flex items-center text-[#111827] hover:text-[#b45309] uppercase tracking-widest text-xs font-bold">Why Us</a>
+      <a href="#specialties" class="mobile-link min-h-[44px] flex items-center text-[#111827] hover:text-[#b45309] uppercase tracking-widest text-xs font-bold">Services</a>
+      <a href="#projects" class="mobile-link min-h-[44px] flex items-center text-[#111827] hover:text-[#b45309] uppercase tracking-widest text-xs font-bold">Projects</a>
+      <a href="#areas" class="mobile-link min-h-[44px] flex items-center text-[#111827] hover:text-[#b45309] uppercase tracking-widest text-xs font-bold">Service Areas</a>
+      <a href="/commercial" class="mobile-link min-h-[44px] flex items-center text-[#111827] hover:text-[#b45309] uppercase tracking-widest text-xs font-bold">Commercial</a>
+      <a href="#contact" class="mobile-link min-h-[44px] flex items-center text-[#111827] hover:text-[#b45309] uppercase tracking-widest text-xs font-bold">Contact</a>
+      <a href="#quote-form" class="mobile-link min-h-[48px] flex items-center justify-center bg-[#b45309] hover:bg-[#92400e] text-white px-6 py-3 rounded-sm text-xs font-bold uppercase tracking-widest mt-3">Free Estimate</a>
     </div>
   </div>
 </nav>
@@ -180,13 +206,13 @@
 <main>
 
 <!-- ═══════════════════════════ HERO ═══════════════════════════ -->
-<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#fafafa] pt-32 pb-20">
+<section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#fafafa] pt-24 pb-16 md:pt-32 md:pb-24">
   <div class="absolute inset-0 z-0">
     <img id="hero-img"
          src="images/flooring-1.jpg"
          class="w-full h-full object-cover opacity-85"
          alt="N And J Remodeling LLC Completed Interior Flooring Project" />
-    <div class="absolute inset-0 bg-white/75 z-10"></div>
+    <div class="absolute inset-0 bg-white/80 z-10"></div>
     <div class="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-white to-transparent z-10"></div>
     <div class="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-white to-transparent z-10"></div>
   </div>
@@ -210,16 +236,16 @@
   <div class="absolute inset-0 z-0 opacity-10"
        style="background-image: radial-gradient(circle at 2px 2px, rgba(0,0,0,.03) 1px, transparent 0); background-size: 40px 40px;"></div>
 
-  <div id="hero-content" class="relative z-20 max-w-7xl mx-auto px-6 w-full">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+  <div id="hero-content" class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
       <!-- Left: content -->
       <div class="text-left">
         <!-- Proximity badge with typewriter -->
         <div id="proximity-badge"
-             class="anim-badge proximity badge-glow inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#b45309]/20 bg-white/90 backdrop-blur-md text-[10px] font-bold uppercase tracking-[0.2em] text-[#111827]/75 mb-8 group cursor-default min-w-[280px] justify-center shadow-sm">
-          <span class="relative z-10 flex items-center gap-2 text-[10px] uppercase font-bold">
-            <span class="relative flex h-2 w-2">
+             class="anim-badge proximity badge-glow inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full border border-[#b45309]/25 bg-white/95 backdrop-blur-md text-[10px] font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-[#111827] mb-6 md:mb-8 group cursor-default max-w-full sm:min-w-[280px] justify-center shadow-sm">
+          <span class="relative z-10 flex items-center gap-2 text-[10px] uppercase font-bold truncate">
+            <span class="relative flex h-2 w-2 flex-shrink-0">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#b45309]/40 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-[#b45309]"></span>
             </span>
@@ -228,25 +254,25 @@
           <span class="glow"></span>
         </div>
 
-        <h1 class="text-5xl md:text-6xl xl:text-7xl font-black text-[#111827] leading-tight mb-8 tracking-tighter">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black text-[#111827] leading-[1.08] mb-6 md:mb-8 tracking-tighter">
           <span class="anim-hero-1 block uppercase">N AND J</span>
-          <span class="anim-hero-2 text-transparent bg-clip-text bg-gradient-to-b from-[#111827] via-[#111827] to-[#111827]/75 uppercase block">Remodeling.</span>
+          <span class="anim-hero-2 text-transparent bg-clip-text bg-gradient-to-b from-[#111827] via-[#111827] to-[#111827]/80 uppercase block">Remodeling.</span>
         </h1>
 
-        <p class="anim-fade-4 text-lg md:text-xl text-[#6b7280] max-w-xl mb-12 font-medium leading-relaxed">
+        <p class="anim-fade-4 text-base sm:text-lg md:text-xl text-[#4b5563] max-w-xl mb-8 md:mb-12 font-medium leading-relaxed">
           Quality Work • Reliable Service • Built to Last. With over 15 years of hands-on experience in Clovis, NM, we bring your vision to life — from kitchen &amp; bath remodels to flooring, drywall, and full handyman services.
         </p>
 
-        <div class="anim-fade-6 flex flex-wrap items-center gap-4">
-          <a href="tel:+15753660405" class="proximity group px-8 py-4 font-bold uppercase tracking-[0.2em] text-xs rounded-sm bg-[#b45309] text-white" style="--glow-color: rgba(219,119,6,.35);">
+        <div class="anim-fade-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4">
+          <a href="tel:+15753660405" class="proximity group min-h-[48px] px-6 sm:px-8 py-4 font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-xs rounded-sm bg-[#b45309] hover:bg-[#92400e] text-white flex items-center justify-center" style="--glow-color: rgba(219,119,6,.35);">
             <span class="relative z-10 flex items-center gap-2">
               Call (575) 366-0405
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </span>
             <span class="glow"></span>
-            <span class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#d97706] to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700"></span>
+            <span class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#f59e0b] to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700"></span>
           </a>
-          <a href="#projects" class="proximity px-8 py-4 font-bold uppercase tracking-[0.2em] text-xs rounded-sm bg-transparent text-[#b45309] border border-[#b45309]">
+          <a href="#projects" class="proximity min-h-[48px] px-6 sm:px-8 py-4 font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-xs rounded-sm bg-white/80 text-[#92400e] border border-[#b45309] hover:bg-[#b45309] hover:text-white flex items-center justify-center">
             <span class="relative z-10 flex items-center gap-2">View Our Work</span>
             <span class="glow"></span>
           </a>
@@ -254,69 +280,75 @@
       </div>
 
       <!-- Right: free estimate form -->
-      <div id="quote-form" class="anim-form relative p-px rounded-[20px] overflow-hidden group shadow-[0_20px_50px_rgba(0,0,0,0.06)]">
+      <div id="quote-form" class="anim-form relative p-px rounded-[20px] overflow-hidden group shadow-[0_20px_50px_rgba(0,0,0,0.08)]">
         <div class="absolute inset-0 bg-gradient-to-br from-[#b45309]/30 via-transparent to-[#b45309]/10"></div>
 
-        <div class="relative bg-white/95 backdrop-blur-md border border-[#b45309]/10 rounded-[19px] p-8 overflow-hidden">
+        <div class="relative bg-white/95 backdrop-blur-md border border-[#b45309]/15 rounded-[19px] p-6 sm:p-8 overflow-hidden">
           <div class="relative z-10 space-y-6">
-            <div class="space-y-1">
+            <div class="space-y-2">
               <h3 class="text-xl font-bold uppercase tracking-tighter text-[#111827]">Request Your Free Estimate</h3>
-              <p class="text-[10px] uppercase tracking-widest text-[#6b7280]">Clovis, NM &amp; Surrounding Areas • Honest, No-Hidden-Fee Pricing</p>
+              <p class="text-[11px] uppercase tracking-wider text-[#4b5563]">Clovis, NM &amp; Surrounding Areas • Honest, No-Hidden-Fee Pricing</p>
             </div>
 
             <form id="lead-form" class="space-y-4" novalidate>
-              <div id="form-success" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 p-3 rounded-sm text-[10px] text-center font-bold tracking-wider uppercase"></div>
-              <div id="form-error" class="hidden bg-red-50 border border-red-200 text-red-800 p-3 rounded-sm text-[10px] text-center font-bold tracking-wider uppercase"></div>
+              <div id="form-success" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 p-3 rounded-sm text-xs text-center font-bold tracking-wide"></div>
+              <div id="form-error" class="hidden bg-red-50 border border-red-200 text-red-800 p-3 rounded-sm text-xs text-center font-bold tracking-wide"></div>
 
               <div class="space-y-1">
-                <label for="f-name" class="text-[9px] font-black uppercase tracking-[0.2em] text-[#6b7280] ml-1">Full Name</label>
+                <label for="f-name" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-[#4b5563] ml-1">Full Name</label>
                 <input id="f-name" name="name" type="text" placeholder="John Doe" required
-                       class="w-full bg-white border border-[#d1d5db] rounded-sm px-4 py-3 text-sm text-[#111827] placeholder:text-slate-400 focus:border-[#b45309] focus:ring-4 focus:ring-[#b45309]/10 outline-none transition-all" />
+                       class="w-full min-h-[48px] bg-white border border-[#d1d5db] rounded-sm px-4 py-3 text-base sm:text-sm text-[#111827] placeholder:text-slate-400 focus:border-[#b45309] focus:ring-4 focus:ring-[#b45309]/10 outline-none transition-all" />
               </div>
 
               <div class="space-y-1">
-                <label for="f-email" class="text-[9px] font-black uppercase tracking-[0.2em] text-[#6b7280] ml-1">Email Address</label>
+                <label for="f-email" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-[#4b5563] ml-1">Email Address</label>
                 <input id="f-email" name="email" type="email" placeholder="john@example.com" required
-                       class="w-full bg-white border border-[#d1d5db] rounded-sm px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#b45309] focus:ring-4 focus:ring-[#b45309]/10 outline-none transition-all" />
+                       class="w-full min-h-[48px] bg-white border border-[#d1d5db] rounded-sm px-4 py-3 text-base sm:text-sm text-[#111827] placeholder:text-slate-400 focus:border-[#b45309] focus:ring-4 focus:ring-[#b45309]/10 outline-none transition-all" />
               </div>
 
               <div class="space-y-1">
-                <label for="f-phone" class="text-[9px] font-black uppercase tracking-[0.2em] text-[#6b7280] ml-1">Phone Number</label>
+                <label for="f-phone" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-[#4b5563] ml-1">Phone Number</label>
                 <input id="f-phone" name="phone" type="tel" placeholder="(575) 000-0000"
-                       class="w-full bg-white border border-[#d1d5db] rounded-sm px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#b45309] focus:ring-4 focus:ring-[#b45309]/10 outline-none transition-all" />
+                       class="w-full min-h-[48px] bg-white border border-[#d1d5db] rounded-sm px-4 py-3 text-base sm:text-sm text-[#111827] placeholder:text-slate-400 focus:border-[#b45309] focus:ring-4 focus:ring-[#b45309]/10 outline-none transition-all" />
               </div>
 
-              <div class="grid grid-cols-2 gap-4">
-                <div class="space-y-1">
-                  <label for="f-job" class="text-[9px] font-black uppercase tracking-[0.2em] text-[#6b7280] ml-1">Service Needed</label>
-                  <select id="f-job" name="job_type"
-                          class="w-full bg-white border border-[#d1d5db] rounded-sm px-4 py-3 text-sm text-slate-900 focus:border-[#b45309] focus:ring-4 focus:ring-[#b45309]/10 outline-none transition-all appearance-none cursor-pointer">
-                    <option value="Kitchen &amp; Bath Remodel">Kitchen &amp; Bath Remodel</option>
-                    <option value="Flooring &amp; Tile">Flooring &amp; Tile</option>
-                    <option value="Drywall &amp; Painting">Drywall &amp; Painting</option>
-                    <option value="Doors, Windows &amp; Siding">Doors, Windows &amp; Siding</option>
-                    <option value="Plumbing &amp; Electrical">Plumbing &amp; Electrical</option>
-                    <option value="Handyman &amp; Repairs">Handyman &amp; Repairs</option>
-                    <option value="Fence &amp; Exterior">Fence &amp; Exterior</option>
-                    <option value="Junk Removal &amp; Lawn Care">Junk Removal &amp; Lawn Care</option>
-                  </select>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1 relative">
+                  <label for="f-job" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-[#4b5563] ml-1">Service Needed</label>
+                  <div class="relative">
+                    <select id="f-job" name="job_type"
+                            class="w-full min-h-[48px] bg-white border border-[#d1d5db] rounded-sm pl-4 pr-10 py-3 text-base sm:text-sm text-[#111827] focus:border-[#b45309] focus:ring-4 focus:ring-[#b45309]/10 outline-none transition-all appearance-none cursor-pointer">
+                      <option value="Kitchen &amp; Bath Remodel">Kitchen &amp; Bath Remodel</option>
+                      <option value="Flooring &amp; Tile">Flooring &amp; Tile</option>
+                      <option value="Drywall &amp; Painting">Drywall &amp; Painting</option>
+                      <option value="Doors, Windows &amp; Siding">Doors, Windows &amp; Siding</option>
+                      <option value="Plumbing &amp; Electrical">Plumbing &amp; Electrical</option>
+                      <option value="Handyman &amp; Repairs">Handyman &amp; Repairs</option>
+                      <option value="Fence &amp; Exterior">Fence &amp; Exterior</option>
+                      <option value="Junk Removal &amp; Lawn Care">Junk Removal &amp; Lawn Care</option>
+                    </select>
+                    <svg class="w-4 h-4 text-[#4b5563] pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </div>
                 </div>
-                <div class="space-y-1">
-                  <label for="f-loc" class="text-[9px] font-black uppercase tracking-[0.2em] text-[#6b7280] ml-1">City / Area</label>
-                  <select id="f-loc" name="location"
-                          class="w-full bg-white border border-[#d1d5db] rounded-sm px-4 py-3 text-sm text-slate-900 focus:border-[#b45309] focus:ring-4 focus:ring-[#b45309]/10 outline-none transition-all appearance-none cursor-pointer">
-                    <option value="Clovis, NM">Clovis, NM</option>
-                    <option value="Portales, NM">Portales, NM</option>
-                    <option value="Texico, NM">Texico, NM</option>
-                    <option value="Cannon AFB, NM">Cannon AFB</option>
-                    <option value="Melrose, NM">Melrose, NM</option>
-                    <option value="Surrounding Area">Other Nearby Area</option>
-                  </select>
+                <div class="space-y-1 relative">
+                  <label for="f-loc" class="block text-[11px] font-bold uppercase tracking-[0.15em] text-[#4b5563] ml-1">City / Area</label>
+                  <div class="relative">
+                    <select id="f-loc" name="location"
+                            class="w-full min-h-[48px] bg-white border border-[#d1d5db] rounded-sm pl-4 pr-10 py-3 text-base sm:text-sm text-[#111827] focus:border-[#b45309] focus:ring-4 focus:ring-[#b45309]/10 outline-none transition-all appearance-none cursor-pointer">
+                      <option value="Clovis, NM">Clovis, NM</option>
+                      <option value="Portales, NM">Portales, NM</option>
+                      <option value="Texico, NM">Texico, NM</option>
+                      <option value="Cannon AFB, NM">Cannon AFB</option>
+                      <option value="Melrose, NM">Melrose, NM</option>
+                      <option value="Surrounding Area">Other Nearby Area</option>
+                    </select>
+                    <svg class="w-4 h-4 text-[#4b5563] pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </div>
                 </div>
               </div>
 
               <button id="f-submit" type="submit"
-                      class="w-full py-4 bg-[#b45309] text-white font-black uppercase tracking-[0.3em] text-[10px] rounded-sm hover:bg-[#d97706] transition-all duration-300 shadow-md mt-4 disabled:opacity-50 disabled:cursor-not-allowed">
+                      class="w-full min-h-[48px] py-4 bg-[#b45309] text-white font-black uppercase tracking-[0.2em] text-xs rounded-sm hover:bg-[#92400e] transition-all duration-300 shadow-md mt-2 disabled:opacity-50 disabled:cursor-not-allowed">
                 Request Free Estimate
               </button>
             </form>
@@ -329,46 +361,46 @@
 </section>
 
 <!-- ═══════════════════════════ TRUST BAR ═══════════════════════════ -->
-<div class="relative z-20 bg-white border-y border-[#e5e7eb] py-8">
-  <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="relative z-20 bg-white border-y border-[#e5e7eb] py-6 md:py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
 
-    <div class="flex items-center gap-4 group">
-      <div class="w-10 h-10 rounded-full bg-slate-50 border border-[#e5e7eb] text-[#b45309] flex items-center justify-center transition-colors group-hover:bg-[#b45309] group-hover:text-white group-hover:border-[#b45309]">
+    <div class="flex items-center gap-3 sm:gap-4 group">
+      <div class="w-10 h-10 flex-shrink-0 rounded-full bg-slate-50 border border-[#e5e7eb] text-[#b45309] flex items-center justify-center transition-colors group-hover:bg-[#b45309] group-hover:text-white group-hover:border-[#b45309]">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
       </div>
-      <div>
-        <div class="text-[#111827] font-bold text-xs uppercase tracking-widest">15+ Years</div>
-        <div class="text-[#6b7280] text-[10px] uppercase tracking-tighter whitespace-nowrap">Hands-On Experience</div>
+      <div class="min-w-0">
+        <div class="text-[#111827] font-bold text-xs uppercase tracking-wider sm:tracking-widest">15+ Years</div>
+        <div class="text-[#4b5563] text-[11px] uppercase tracking-tight sm:whitespace-nowrap">Hands-On Experience</div>
       </div>
     </div>
 
-    <div class="flex items-center gap-4 group">
-      <div class="w-10 h-10 rounded-full bg-slate-50 border border-[#e5e7eb] text-[#b45309] flex items-center justify-center transition-colors group-hover:bg-[#b45309] group-hover:text-white group-hover:border-[#b45309]">
+    <div class="flex items-center gap-3 sm:gap-4 group">
+      <div class="w-10 h-10 flex-shrink-0 rounded-full bg-slate-50 border border-[#e5e7eb] text-[#b45309] flex items-center justify-center transition-colors group-hover:bg-[#b45309] group-hover:text-white group-hover:border-[#b45309]">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       </div>
-      <div>
-        <div class="text-[#111827] font-bold text-xs uppercase tracking-widest">Interior &amp; Exterior</div>
-        <div class="text-[#6b7280] text-[10px] uppercase tracking-tighter whitespace-nowrap">No Job Too Big or Small</div>
+      <div class="min-w-0">
+        <div class="text-[#111827] font-bold text-xs uppercase tracking-wider sm:tracking-widest">Interior &amp; Exterior</div>
+        <div class="text-[#4b5563] text-[11px] uppercase tracking-tight sm:whitespace-nowrap">No Job Too Big or Small</div>
       </div>
     </div>
 
-    <div class="flex items-center gap-4 group">
-      <div class="w-10 h-10 rounded-full bg-slate-50 border border-[#e5e7eb] text-[#b45309] flex items-center justify-center transition-colors group-hover:bg-[#b45309] group-hover:text-white group-hover:border-[#b45309]">
+    <div class="flex items-center gap-3 sm:gap-4 group">
+      <div class="w-10 h-10 flex-shrink-0 rounded-full bg-slate-50 border border-[#e5e7eb] text-[#b45309] flex items-center justify-center transition-colors group-hover:bg-[#b45309] group-hover:text-white group-hover:border-[#b45309]">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
       </div>
-      <div>
-        <div class="text-[#111827] font-bold text-xs uppercase tracking-widest">Clovis, NM 88101</div>
-        <div class="text-[#6b7280] text-[10px] uppercase tracking-tighter whitespace-nowrap">&amp; Surrounding Cities</div>
+      <div class="min-w-0">
+        <div class="text-[#111827] font-bold text-xs uppercase tracking-wider sm:tracking-widest">Clovis, NM 88101</div>
+        <div class="text-[#4b5563] text-[11px] uppercase tracking-tight sm:whitespace-nowrap">&amp; Surrounding Cities</div>
       </div>
     </div>
 
-    <div class="flex items-center gap-4 group">
-      <div class="w-10 h-10 rounded-full bg-slate-50 border border-[#e5e7eb] text-[#b45309] flex items-center justify-center transition-colors group-hover:bg-[#b45309] group-hover:text-white group-hover:border-[#b45309]">
+    <div class="flex items-center gap-3 sm:gap-4 group">
+      <div class="w-10 h-10 flex-shrink-0 rounded-full bg-slate-50 border border-[#e5e7eb] text-[#b45309] flex items-center justify-center transition-colors group-hover:bg-[#b45309] group-hover:text-white group-hover:border-[#b45309]">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
       </div>
-      <div>
-        <div class="text-[#111827] font-bold text-xs uppercase tracking-widest">Honest Pricing</div>
-        <div class="text-[#6b7280] text-[10px] uppercase tracking-tighter whitespace-nowrap">No Hidden Fees</div>
+      <div class="min-w-0">
+        <div class="text-[#111827] font-bold text-xs uppercase tracking-wider sm:tracking-widest">Honest Pricing</div>
+        <div class="text-[#4b5563] text-[11px] uppercase tracking-tight sm:whitespace-nowrap">No Hidden Fees</div>
       </div>
     </div>
 
@@ -376,17 +408,17 @@
 </div>
 
 <!-- ═══════════════════════════ VALUE PROPOSITION & ABOUT ═══════════════════════════ -->
-<section id="services" class="py-24 bg-[#fafafa] relative overflow-hidden">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<section id="services" class="py-16 md:py-24 bg-[#fafafa] relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
 
-      <div data-reveal="left" class="space-y-8">
-        <div class="text-xs font-bold uppercase tracking-[0.3em] text-[#b45309]">About N &amp; J Remodeling LLC</div>
-        <h2 class="text-4xl md:text-6xl font-black text-[#111827] tracking-tighter leading-none uppercase">
+      <div data-reveal="left" class="space-y-6 md:space-y-8">
+        <div class="text-xs font-bold uppercase tracking-[0.25em] text-[#b45309]">About N &amp; J Remodeling LLC</div>
+        <h2 class="text-3xl sm:text-4xl md:text-6xl font-black text-[#111827] tracking-tighter leading-[1.05] uppercase">
           WE BRING YOUR <br />
-          <span class="text-slate-300 tracking-widest">VISION TO LIFE.</span>
+          <span class="text-[#4b5563] tracking-wider">VISION TO LIFE.</span>
         </h2>
-        <p class="text-[#6b7280] text-lg max-w-lg leading-relaxed">
+        <p class="text-[#4b5563] text-base sm:text-lg max-w-lg leading-relaxed">
           With over 15 years of hands-on experience, Lincoln Contrell established N And J Remodeling LLC in 2023 to serve Clovis homeowners and businesses with honest, detail-oriented craftsmanship.
         </p>
 
@@ -397,7 +429,7 @@
             </div>
             <div>
               <div class="font-bold text-[#111827] text-sm uppercase tracking-wider">Over 15 Years of Remodeling Experience</div>
-              <div class="text-[#6b7280] text-sm">Bathrooms, kitchens, bedrooms, flooring, and full interior &amp; exterior renovations done right from start to finish.</div>
+              <div class="text-[#4b5563] text-sm leading-relaxed">Bathrooms, kitchens, bedrooms, flooring, and full interior &amp; exterior renovations done right from start to finish.</div>
             </div>
           </li>
           <li data-reveal="item" style="--reveal-delay:.1s" class="flex gap-4 group">
@@ -406,7 +438,7 @@
             </div>
             <div>
               <div class="font-bold text-[#111827] text-sm uppercase tracking-wider">No Job Too Small or Too Big</div>
-              <div class="text-[#6b7280] text-sm">From minor plumbing, electrical, and door repairs to complete room transformations and junk removal.</div>
+              <div class="text-[#4b5563] text-sm leading-relaxed">From minor plumbing, electrical, and door repairs to complete room transformations and junk removal.</div>
             </div>
           </li>
           <li data-reveal="item" style="--reveal-delay:.2s" class="flex gap-4 group">
@@ -415,7 +447,7 @@
             </div>
             <div>
               <div class="font-bold text-[#111827] text-sm uppercase tracking-wider">Affordable, Honest Pricing</div>
-              <div class="text-[#6b7280] text-sm">Clear, upfront estimates with no hidden fees—built on trust and lasting quality for every client.</div>
+              <div class="text-[#4b5563] text-sm leading-relaxed">Clear, upfront estimates with no hidden fees—built on trust and lasting quality for every client.</div>
             </div>
           </li>
           <li data-reveal="item" style="--reveal-delay:.3s" class="flex gap-4 group">
@@ -424,21 +456,21 @@
             </div>
             <div>
               <div class="font-bold text-[#111827] text-sm uppercase tracking-wider">Customer Satisfaction First</div>
-              <div class="text-[#6b7280] text-sm">Detail-oriented workmanship and reliable communication from the first walkthrough to final cleanup.</div>
+              <div class="text-[#4b5563] text-sm leading-relaxed">Detail-oriented workmanship and reliable communication from the first walkthrough to final cleanup.</div>
             </div>
           </li>
         </ul>
       </div>
 
       <div data-reveal="scale" class="relative">
-        <div class="aspect-square rounded-2xl overflow-hidden border border-[#e5e7eb] bg-slate-100 group relative">
-          <div class="absolute inset-0 bg-gradient-to-t from-[#111827]/75 via-transparent to-transparent z-10"></div>
+        <div class="aspect-[4/3] sm:aspect-square rounded-2xl overflow-hidden border border-[#e5e7eb] bg-slate-100 group relative">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#111827]/80 via-transparent to-transparent z-10"></div>
           <img src="images/flooring-2.jpg"
                alt="N And J Remodeling LLC Flooring &amp; Interior Project"
                class="w-full h-full object-cover transition-transform duration-[1500ms] group-hover:scale-105" />
-          <div class="absolute bottom-8 left-8 z-20 space-y-2">
-            <div class="text-[10px] font-black uppercase tracking-[0.4em] text-white/75">Clovis, NM • Est. 2023</div>
-            <div class="text-xl font-bold text-white tracking-tight">N &amp; J Remodeling LLC</div>
+          <div class="absolute bottom-6 left-6 sm:bottom-8 sm:left-8 z-20 space-y-1 sm:space-y-2">
+            <div class="text-[11px] font-black uppercase tracking-[0.3em] text-white/85">Clovis, NM • Est. 2023</div>
+            <div class="text-lg sm:text-xl font-bold text-white tracking-tight">N &amp; J Remodeling LLC</div>
           </div>
         </div>
 
@@ -449,7 +481,7 @@
             </div>
             <div>
               <div class="text-3xl font-black text-[#111827]">15+</div>
-              <div class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] whitespace-nowrap">Years Experience</div>
+              <div class="text-[11px] font-bold uppercase tracking-widest text-[#4b5563] whitespace-nowrap">Years Experience</div>
             </div>
           </div>
         </div>
@@ -460,17 +492,17 @@
 </section>
 
 <!-- ═══════════════════════════ REMODELING & HANDYMAN SERVICES ═══════════════════════════ -->
-<section id="specialties" class="py-24 bg-white relative">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<section id="specialties" class="py-16 md:py-24 bg-white relative">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-16 gap-6 md:gap-8">
       <div class="space-y-4">
-        <div class="text-xs font-bold uppercase tracking-[0.3em] text-[#b45309]">Full-Service Craftsmanship</div>
-        <h2 class="text-4xl md:text-6xl font-black text-[#111827] tracking-tighter uppercase leading-none">
+        <div class="text-xs font-bold uppercase tracking-[0.25em] text-[#b45309]">Full-Service Craftsmanship</div>
+        <h2 class="text-3xl sm:text-4xl md:text-6xl font-black text-[#111827] tracking-tighter uppercase leading-[1.05]">
           Remodeling &amp; Handyman <br />
-          <span class="text-slate-300">— Tailored To Your Home</span>
+          <span class="text-[#4b5563]">— Tailored To Your Home</span>
         </h2>
       </div>
-      <p class="text-[#6b7280] max-w-sm text-right md:text-left">
+      <p class="text-[#4b5563] max-w-sm text-left text-base leading-relaxed">
         From kitchen and bathroom remodels to flooring, drywall, plumbing, electrical, and junk removal—we get the job done right.
       </p>
     </div>
@@ -480,91 +512,91 @@
 </section>
 
 <!-- ═══════════════════════════ PROJECTS ═══════════════════════════ -->
-<section id="projects" class="py-24 bg-[#fafafa] overflow-hidden">
-  <div class="max-w-7xl mx-auto px-6 mb-16 font-sans">
+<section id="projects" class="py-16 md:py-24 bg-[#fafafa] overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-10 md:mb-16 font-sans">
     <div class="max-w-2xl">
-      <div class="text-xs font-bold uppercase tracking-[0.3em] text-[#b45309] mb-4">Field Gallery</div>
-      <h2 class="text-4xl md:text-6xl font-black text-[#111827] tracking-tighter mb-4 uppercase">N &amp; J Remodeling Projects.</h2>
-      <p class="text-[#6b7280] text-sm md:text-base max-w-lg leading-relaxed">
+      <div class="text-xs font-bold uppercase tracking-[0.25em] text-[#b45309] mb-4">Field Gallery</div>
+      <h2 class="text-3xl sm:text-4xl md:text-6xl font-black text-[#111827] tracking-tighter mb-4 uppercase leading-[1.05]">N &amp; J Remodeling Projects.</h2>
+      <p class="text-[#4b5563] text-base max-w-lg leading-relaxed">
         Real flooring installations, moisture barrier prep, bathroom plumbing rough-ins, and interior renovations completed in Clovis, NM.
       </p>
     </div>
   </div>
-  <div id="projects-strip" class="flex flex-col md:flex-row items-center gap-2 h-auto md:h-[500px] w-full max-w-[95%] mx-auto px-4"></div>
+  <div id="projects-strip" class="flex flex-col md:flex-row items-center gap-3 md:gap-2 h-auto md:h-[500px] w-full max-w-7xl md:max-w-[95%] mx-auto px-4"></div>
 </section>
 
 <!-- ═══════════════════════════ STATISTICS ═══════════════════════════ -->
-<section class="py-20 bg-[#111827] border-y border-white/5 overflow-hidden">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 items-center">
+<section class="py-16 md:py-20 bg-[#111827] border-y border-white/5 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 items-center">
       <div class="lg:col-span-1 lg:border-r border-white/10 lg:pr-8">
-        <div class="h-1 w-12 bg-[#b45309] mb-4"></div>
-        <div class="text-5xl font-black text-white mb-2 tracking-tighter">15+</div>
-        <div class="text-xs font-bold uppercase tracking-[0.2em] text-white/70">Years Experience</div>
+        <div class="h-1 w-12 bg-[#f59e0b] mb-4"></div>
+        <div class="text-4xl sm:text-5xl font-black text-white mb-2 tracking-tighter">15+</div>
+        <div class="text-xs font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/80">Years Experience</div>
       </div>
       <div class="lg:col-span-1 lg:border-r border-white/10 lg:pr-8">
-        <div class="h-1 w-12 bg-[#b45309] mb-4"></div>
-        <div class="text-5xl font-black text-white mb-2 tracking-tighter whitespace-nowrap">2023</div>
-        <div class="text-xs font-bold uppercase tracking-[0.2em] text-white/70">LLC Established</div>
+        <div class="h-1 w-12 bg-[#f59e0b] mb-4"></div>
+        <div class="text-4xl sm:text-5xl font-black text-white mb-2 tracking-tighter whitespace-nowrap">2023</div>
+        <div class="text-xs font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/80">LLC Established</div>
       </div>
       <div class="lg:col-span-1 lg:border-r border-white/10 lg:pr-8">
-        <div class="h-1 w-12 bg-[#b45309] mb-4"></div>
-        <div class="text-5xl font-black text-white mb-2 tracking-tighter whitespace-nowrap">Clovis</div>
-        <div class="text-xs font-bold uppercase tracking-[0.2em] text-white/70">NM 88101 &amp; Nearby</div>
+        <div class="h-1 w-12 bg-[#f59e0b] mb-4"></div>
+        <div class="text-4xl sm:text-5xl font-black text-white mb-2 tracking-tighter whitespace-nowrap">Clovis</div>
+        <div class="text-xs font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/80">NM 88101 &amp; Nearby</div>
       </div>
       <div class="lg:col-span-1">
-        <div class="h-1 w-12 bg-[#b45309] mb-4"></div>
+        <div class="h-1 w-12 bg-[#f59e0b] mb-4"></div>
         <div class="flex gap-1 mb-2">
-          <svg class="w-4 h-4 fill-[#d97706] text-[#d97706]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg class="w-4 h-4 fill-[#d97706] text-[#d97706]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg class="w-4 h-4 fill-[#d97706] text-[#d97706]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg class="w-4 h-4 fill-[#d97706] text-[#d97706]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg class="w-4 h-4 fill-[#d97706] text-[#d97706]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4 fill-[#f59e0b] text-[#f59e0b]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4 fill-[#f59e0b] text-[#f59e0b]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4 fill-[#f59e0b] text-[#f59e0b]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4 fill-[#f59e0b] text-[#f59e0b]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg class="w-4 h-4 fill-[#f59e0b] text-[#f59e0b]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
-        <div class="text-5xl font-black text-white mb-2 tracking-tighter">5.0</div>
-        <div class="text-xs font-bold uppercase tracking-[0.2em] text-white/70">Client Satisfaction</div>
+        <div class="text-4xl sm:text-5xl font-black text-white mb-2 tracking-tighter">5.0</div>
+        <div class="text-xs font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-white/80">Client Satisfaction</div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ═══════════════════════════ TESTIMONIALS ═══════════════════════════ -->
-<section class="py-24 bg-white overflow-hidden">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="text-center mb-16">
-      <div class="text-xs font-bold uppercase tracking-[0.3em] text-[#b45309] mb-4">Client Reviews</div>
-      <h2 class="text-4xl md:text-6xl font-black text-[#111827] tracking-tighter uppercase leading-none">Trusted Around Clovis.</h2>
+<section class="py-16 md:py-24 bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-12 md:mb-16">
+      <div class="text-xs font-bold uppercase tracking-[0.25em] text-[#b45309] mb-4">Client Reviews</div>
+      <h2 class="text-3xl sm:text-4xl md:text-6xl font-black text-[#111827] tracking-tighter uppercase leading-[1.05]">Trusted Around Clovis.</h2>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
 
-      <div data-reveal="scale" class="p-12 bg-[#fafafa] border border-[#e5e7eb] rounded-[20px] relative group hover:border-[#b45309] hover:bg-white hover:shadow-xl transition-all duration-500">
-        <div class="text-[10px] font-black uppercase tracking-[0.3em] text-[#b45309] mb-4">01 / Bathroom Remodel • 5.0 ★</div>
-        <h3 class="text-2xl font-black text-[#111827] uppercase tracking-tight mb-4">Professional, Reliable &amp; Quality Work</h3>
-        <p class="text-base text-[#6b7280] font-medium mb-8 leading-relaxed">
+      <div data-reveal="scale" class="p-6 sm:p-8 md:p-12 bg-[#fafafa] border border-[#e5e7eb] rounded-[20px] relative group hover:border-[#b45309] hover:bg-white hover:shadow-xl transition-all duration-500">
+        <div class="text-[11px] font-black uppercase tracking-[0.2em] text-[#b45309] mb-4">01 / Bathroom Remodel • 5.0 ★</div>
+        <h3 class="text-xl sm:text-2xl font-black text-[#111827] uppercase tracking-tight mb-4">Professional, Reliable &amp; Quality Work</h3>
+        <p class="text-base text-[#4b5563] font-medium mb-8 leading-relaxed">
           “N &amp; J Remodeling did an amazing job on our bathroom remodel. Professional, reliable, and great quality work. Highly recommend!”
         </p>
         <div class="flex items-center gap-4">
           <img src="images/bathroom-2.jpg" alt="Bathroom Remodel in Clovis NM"
-               class="w-12 h-12 rounded-full border border-slate-200 object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+               class="w-12 h-12 rounded-full border border-slate-200 object-cover md:grayscale md:group-hover:grayscale-0 transition-all duration-500" />
           <div>
-            <div class="text-[#111827] font-bold uppercase tracking-widest text-[10px]">Maria R.</div>
-            <div class="text-[#6b7280] text-[10px] uppercase tracking-widest">Clovis, NM • Verified Client</div>
+            <div class="text-[#111827] font-bold uppercase tracking-widest text-xs">Maria R.</div>
+            <div class="text-[#4b5563] text-[11px] uppercase tracking-wider">Clovis, NM • Verified Client</div>
           </div>
         </div>
       </div>
 
-      <div data-reveal="scale" style="--reveal-delay:.15s" class="p-12 bg-[#fafafa] border border-[#e5e7eb] rounded-[20px] relative group hover:border-[#b45309] hover:bg-white hover:shadow-xl transition-all duration-500">
-        <div class="text-[10px] font-black uppercase tracking-[0.3em] text-[#b45309] mb-4">02 / Drywall, Flooring &amp; Doors • 5.0 ★</div>
-        <h3 class="text-2xl font-black text-[#111827] uppercase tracking-tight mb-4">No Job Is Too Big or Small</h3>
-        <p class="text-base text-[#6b7280] font-medium mb-8 leading-relaxed">
+      <div data-reveal="scale" style="--reveal-delay:.15s" class="p-6 sm:p-8 md:p-12 bg-[#fafafa] border border-[#e5e7eb] rounded-[20px] relative group hover:border-[#b45309] hover:bg-white hover:shadow-xl transition-all duration-500">
+        <div class="text-[11px] font-black uppercase tracking-[0.2em] text-[#b45309] mb-4">02 / Drywall, Flooring &amp; Doors • 5.0 ★</div>
+        <h3 class="text-xl sm:text-2xl font-black text-[#111827] uppercase tracking-tight mb-4">No Job Is Too Big or Small</h3>
+        <p class="text-base text-[#4b5563] font-medium mb-8 leading-relaxed">
           “They fixed drywall, installed new flooring, and repaired our doors. Everything looks great and was done on time. No job is too big or small for them!”
         </p>
         <div class="flex items-center gap-4">
           <img src="images/flooring-2.jpg" alt="Flooring and Door Remodel in Clovis NM"
-               class="w-12 h-12 rounded-full border border-slate-200 object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+               class="w-12 h-12 rounded-full border border-slate-200 object-cover md:grayscale md:group-hover:grayscale-0 transition-all duration-500" />
           <div>
-            <div class="text-[#111827] font-bold uppercase tracking-widest text-[10px]">James T.</div>
-            <div class="text-[#6b7280] text-[10px] uppercase tracking-widest">Clovis, NM • Verified Client</div>
+            <div class="text-[#111827] font-bold uppercase tracking-widest text-xs">James T.</div>
+            <div class="text-[#4b5563] text-[11px] uppercase tracking-wider">Clovis, NM • Verified Client</div>
           </div>
         </div>
       </div>
@@ -574,16 +606,16 @@
 </section>
 
 <!-- ═══════════════════════════ SERVICE AREAS ═══════════════════════════ -->
-<section id="areas" class="py-24 bg-[#fafafa] border-t border-[#e5e7eb]">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center font-sans">
+<section id="areas" class="py-16 md:py-24 bg-[#fafafa] border-t border-[#e5e7eb]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center font-sans">
       <div>
-        <div class="text-xs font-bold uppercase tracking-[0.3em] text-[#b45309] mb-4">Coverage</div>
-        <h2 class="text-4xl md:text-6xl font-black text-[#111827] tracking-tighter mb-8 uppercase leading-none">PROUDLY SERVING CLOVIS <br /> <span class="text-slate-300">&amp; SURROUNDING CITIES</span></h2>
-        <p class="text-[#6b7280] text-lg leading-relaxed mb-8">Based in Clovis, NM 88101, N And J Remodeling LLC is local and happy to serve homeowners and businesses throughout Curry County and neighboring communities.</p>
+        <div class="text-xs font-bold uppercase tracking-[0.25em] text-[#b45309] mb-4">Coverage</div>
+        <h2 class="text-3xl sm:text-4xl md:text-6xl font-black text-[#111827] tracking-tighter mb-6 md:mb-8 uppercase leading-[1.05]">PROUDLY SERVING CLOVIS <br /> <span class="text-[#4b5563]">&amp; SURROUNDING CITIES</span></h2>
+        <p class="text-[#4b5563] text-base sm:text-lg leading-relaxed mb-8">Based in Clovis, NM 88101, N And J Remodeling LLC is local and happy to serve homeowners and businesses throughout Curry County and neighboring communities.</p>
         <div id="areas-grid" class="grid grid-cols-2 gap-4"></div>
       </div>
-      <div class="aspect-video bg-slate-100 rounded-3xl border border-[#e5e7eb] overflow-hidden relative group">
+      <div class="aspect-video bg-slate-100 rounded-2xl sm:rounded-3xl border border-[#e5e7eb] overflow-hidden relative group">
         <img src="images/cover-flyer.jpg"
              class="w-full h-full object-cover group-hover:scale-105 transition-all duration-1000" alt="N And J Remodeling LLC Services Flyer" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
@@ -595,45 +627,45 @@
 <!-- ═══════════════════════════ MAP / HQ ═══════════════════════════ -->
 <section id="contact" class="bg-white border-t border-[#e5e7eb] overflow-hidden">
   <div class="grid grid-cols-1 lg:grid-cols-2">
-    <div class="p-12 md:p-24 flex flex-col justify-center space-y-12 bg-[#111827] relative">
+    <div class="p-6 sm:p-12 md:p-20 flex flex-col justify-center space-y-10 md:space-y-12 bg-[#111827] relative">
       <div class="space-y-4 relative z-10">
-        <div class="text-xs font-bold uppercase tracking-[0.3em] text-[#b45309]">Get In Touch</div>
-        <h2 class="text-4xl md:text-6xl font-black text-white tracking-tighter uppercase leading-none">
+        <div class="text-xs font-bold uppercase tracking-[0.25em] text-[#f59e0b]">Get In Touch</div>
+        <h2 class="text-3xl sm:text-4xl md:text-6xl font-black text-white tracking-tighter uppercase leading-[1.05]">
           CLOVIS, NEW MEXICO <br />
-          <span class="text-white/50">&amp; SERVICE AREA</span>
+          <span class="text-white/70">&amp; SERVICE AREA</span>
         </h2>
-        <p class="text-white/70 text-lg max-w-md leading-relaxed">
+        <p class="text-white/80 text-base sm:text-lg max-w-md leading-relaxed">
           Ready to start your remodel or need reliable handyman help? Call or message us today for a straightforward, no-hidden-fee estimate.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
-        <div class="space-y-4">
-          <div class="text-[10px] font-black uppercase tracking-widest text-white/50">Location</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 relative z-10">
+        <div class="space-y-2">
+          <div class="text-[11px] font-black uppercase tracking-widest text-white/70">Location</div>
           <div class="space-y-1">
             <div class="text-white font-bold">Clovis, NM 88101</div>
-            <div class="text-white/70">&amp; Surrounding Communities</div>
+            <div class="text-white/80 text-sm">&amp; Surrounding Communities</div>
           </div>
         </div>
-        <div class="space-y-4">
-          <div class="text-[10px] font-black uppercase tracking-widest text-white/50">Owner &amp; Operator</div>
+        <div class="space-y-2">
+          <div class="text-[11px] font-black uppercase tracking-widest text-white/70">Owner &amp; Operator</div>
           <div class="space-y-1">
             <div class="text-white font-bold">Lincoln Contrell</div>
-            <div class="text-white/70">15+ Years Experience • Est. 2023</div>
+            <div class="text-white/80 text-sm">15+ Years Experience • Est. 2023</div>
           </div>
         </div>
-        <div class="space-y-4">
-          <div class="text-[10px] font-black uppercase tracking-widest text-white/50">Direct Phone</div>
+        <div class="space-y-2">
+          <div class="text-[11px] font-black uppercase tracking-widest text-white/70">Direct Phone</div>
           <div class="space-y-1">
-            <div class="text-white font-bold">(575) 366-0405</div>
-            <div class="text-white/70">Call or Text for Free Estimates</div>
+            <a href="tel:+15753660405" class="text-white font-bold hover:text-[#f59e0b] transition-colors inline-block py-1">(575) 366-0405</a>
+            <div class="text-white/80 text-sm">Call or Text for Free Estimates</div>
           </div>
         </div>
-        <div class="space-y-4">
-          <div class="text-[10px] font-black uppercase tracking-widest text-white/50">Facebook</div>
+        <div class="space-y-2">
+          <div class="text-[11px] font-black uppercase tracking-widest text-white/70">Facebook</div>
           <div class="space-y-1">
-            <a href="https://www.facebook.com/n.and.j.remodeling.llc" target="_blank" rel="noopener noreferrer" class="text-white font-bold hover:text-[#d97706] transition-colors">@n.and.j.remodeling.llc</a>
-            <div class="text-white/70">N And J Remodeling LLC</div>
+            <a href="https://www.facebook.com/n.and.j.remodeling.llc" target="_blank" rel="noopener noreferrer" class="text-white font-bold hover:text-[#f59e0b] transition-colors inline-block py-1">@n.and.j.remodeling.llc</a>
+            <div class="text-white/80 text-sm">N And J Remodeling LLC</div>
           </div>
         </div>
       </div>
@@ -641,7 +673,7 @@
       <div class="absolute bottom-0 left-0 w-64 h-64 bg-[#b45309]/10 rounded-full blur-[100px] z-0"></div>
     </div>
 
-    <div class="h-[400px] lg:h-auto min-h-[500px] relative opacity-90 hover:opacity-100 transition-opacity duration-1000">
+    <div class="h-[320px] sm:h-[400px] lg:h-auto lg:min-h-[500px] relative opacity-95 hover:opacity-100 transition-opacity duration-1000">
       <iframe
         src="https://www.google.com/maps?q=Clovis,+NM+88101&output=embed"
         class="absolute inset-0 w-full h-full border-0"
@@ -653,19 +685,19 @@
 </section>
 
 <!-- ═══════════════════════════ CTA ═══════════════════════════ -->
-<section class="py-24 bg-white relative overflow-hidden">
-  <div class="max-w-7xl mx-auto px-6 text-center font-sans">
-    <div data-reveal="up" class="space-y-8">
-      <div class="text-xs font-black uppercase tracking-[0.5em] text-black/30">Quality Work • Reliable Service • Built to Last</div>
-      <h2 class="text-5xl md:text-8xl font-black text-[#111827] tracking-tighter leading-none uppercase">READY TO <br /> <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#111827] to-[#111827]/40 uppercase">REMODEL YOUR SPACE?</span></h2>
-      <p class="text-[#6b7280] text-lg max-w-xl mx-auto font-medium leading-relaxed">No job is too small or too big. Contact N And J Remodeling LLC today to request your free estimate in Clovis, NM and surrounding areas.</p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
-        <a href="#quote-form" class="proximity group px-8 py-4 font-bold uppercase tracking-[0.2em] text-xs rounded-sm bg-[#b45309] text-white hover:bg-[#d97706]" style="--glow-color: rgba(219,119,6,.35);">
+<section class="py-16 md:py-24 bg-white relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center font-sans">
+    <div data-reveal="up" class="space-y-6 md:space-y-8">
+      <div class="text-xs font-black uppercase tracking-[0.25em] sm:tracking-[0.4em] text-[#b45309]">Quality Work • Reliable Service • Built to Last</div>
+      <h2 class="text-4xl sm:text-5xl md:text-8xl font-black text-[#111827] tracking-tighter leading-[1.02] uppercase">READY TO <br /> <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#111827] to-[#4b5563] uppercase">REMODEL YOUR SPACE?</span></h2>
+      <p class="text-[#4b5563] text-base sm:text-lg max-w-xl mx-auto font-medium leading-relaxed">No job is too small or too big. Contact N And J Remodeling LLC today to request your free estimate in Clovis, NM and surrounding areas.</p>
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 pt-4 md:pt-8">
+        <a href="#quote-form" class="proximity group min-h-[48px] px-8 py-4 font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-xs rounded-sm bg-[#b45309] text-white hover:bg-[#92400e] flex items-center justify-center" style="--glow-color: rgba(219,119,6,.35);">
           <span class="relative z-10 flex items-center gap-2">Request Free Estimate</span>
           <span class="glow"></span>
-          <span class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#d97706] to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700"></span>
+          <span class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#f59e0b] to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700"></span>
         </a>
-        <a href="tel:+15753660405" class="proximity px-8 py-4 font-bold uppercase tracking-[0.2em] text-xs rounded-sm bg-[#b45309]/5 text-[#b45309] border border-[#b45309]/20 hover:bg-[#b45309] hover:text-white">
+        <a href="tel:+15753660405" class="proximity min-h-[48px] px-8 py-4 font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] text-xs rounded-sm bg-amber-50 text-[#92400e] border border-[#b45309]/30 hover:bg-[#b45309] hover:text-white flex items-center justify-center">
           <span class="relative z-10 flex items-center gap-2">Call (575) 366-0405</span>
           <span class="glow"></span>
         </a>
@@ -679,67 +711,78 @@
 </main>
 
 <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
-<footer class="bg-white py-20 border-t border-[#e5e7eb]">
-  <div class="max-w-7xl mx-auto px-6">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20 text-center md:text-left">
-      <div class="md:col-span-1 space-y-6">
+<footer class="bg-white pt-16 pb-32 md:py-20 border-t border-[#e5e7eb]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12 mb-12 md:mb-20 text-center md:text-left">
+      <div class="md:col-span-1 space-y-4">
         <a href="/" class="flex items-center justify-center md:justify-start gap-3">
           <img src="images/profile-logo.jpg"
                alt="N And J Remodeling LLC"
                class="w-8 h-8 object-cover rounded-sm border border-[#e5e7eb]" />
           <span class="font-bold text-[#111827] uppercase tracking-widest text-xs">N &amp; J REMODELING LLC</span>
         </a>
-        <p class="text-slate-500 text-xs leading-relaxed max-w-xs mx-auto md:mx-0">
+        <p class="text-[#4b5563] text-xs leading-relaxed max-w-xs mx-auto md:mx-0">
           Residential &amp; Commercial Remodeling.<br />
           Clovis, NM 88101<br />
           Serving Surrounding Communities.
         </p>
       </div>
 
-      <div class="space-y-6">
-        <h4 class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Remodeling</h4>
-        <ul class="space-y-4">
-          <li><a href="#specialties" class="text-slate-500 hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-widest">Kitchen &amp; Bath</a></li>
-          <li><a href="#specialties" class="text-slate-500 hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-widest">Flooring &amp; Tile</a></li>
-          <li><a href="#specialties" class="text-slate-500 hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-widest">Drywall &amp; Painting</a></li>
-          <li><a href="#specialties" class="text-slate-500 hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-widest">Doors, Windows &amp; Siding</a></li>
+      <div class="space-y-4">
+        <h4 class="text-xs font-black uppercase tracking-[0.2em] text-[#111827]">Remodeling</h4>
+        <ul class="space-y-2">
+          <li><a href="#specialties" class="inline-block py-1.5 text-[#4b5563] hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-wider">Kitchen &amp; Bath</a></li>
+          <li><a href="#specialties" class="inline-block py-1.5 text-[#4b5563] hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-wider">Flooring &amp; Tile</a></li>
+          <li><a href="#specialties" class="inline-block py-1.5 text-[#4b5563] hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-wider">Drywall &amp; Painting</a></li>
+          <li><a href="#specialties" class="inline-block py-1.5 text-[#4b5563] hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-wider">Doors, Windows &amp; Siding</a></li>
         </ul>
       </div>
 
-      <div class="space-y-6">
-        <h4 class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Handyman &amp; More</h4>
-        <ul class="space-y-4">
-          <li><a href="#specialties" class="text-slate-500 hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-widest">Plumbing &amp; Electrical</a></li>
-          <li><a href="#specialties" class="text-slate-500 hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-widest">Fence &amp; Exterior</a></li>
-          <li><a href="#specialties" class="text-slate-500 hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-widest">Junk Removal &amp; Lawn</a></li>
-          <li><a href="/commercial" class="text-slate-500 hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-widest">Commercial Services</a></li>
+      <div class="space-y-4">
+        <h4 class="text-xs font-black uppercase tracking-[0.2em] text-[#111827]">Handyman &amp; More</h4>
+        <ul class="space-y-2">
+          <li><a href="#specialties" class="inline-block py-1.5 text-[#4b5563] hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-wider">Plumbing &amp; Electrical</a></li>
+          <li><a href="#specialties" class="inline-block py-1.5 text-[#4b5563] hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-wider">Fence &amp; Exterior</a></li>
+          <li><a href="#specialties" class="inline-block py-1.5 text-[#4b5563] hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-wider">Junk Removal &amp; Lawn</a></li>
+          <li><a href="/commercial" class="inline-block py-1.5 text-[#4b5563] hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-wider">Commercial Services</a></li>
         </ul>
       </div>
 
-      <div class="space-y-6">
-        <h4 class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Connect</h4>
-        <ul class="space-y-4">
-          <li><a href="tel:+15753660405" class="text-slate-500 hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-widest">Call: (575) 366-0405</a></li>
-          <li><a href="https://www.facebook.com/n.and.j.remodeling.llc" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-widest">Facebook Page</a></li>
-          <li><a href="#contact" class="text-slate-500 hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-widest">Clovis, NM 88101</a></li>
-          <li><a href="#quote-form" class="text-slate-500 hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-widest">Free Estimate</a></li>
+      <div class="space-y-4">
+        <h4 class="text-xs font-black uppercase tracking-[0.2em] text-[#111827]">Connect</h4>
+        <ul class="space-y-2">
+          <li><a href="tel:+15753660405" class="inline-block py-1.5 text-[#4b5563] hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-wider">Call: (575) 366-0405</a></li>
+          <li><a href="https://www.facebook.com/n.and.j.remodeling.llc" target="_blank" rel="noopener noreferrer" class="inline-block py-1.5 text-[#4b5563] hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-wider">Facebook Page</a></li>
+          <li><a href="#contact" class="inline-block py-1.5 text-[#4b5563] hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-wider">Clovis, NM 88101</a></li>
+          <li><a href="#quote-form" class="inline-block py-1.5 text-[#4b5563] hover:text-[#b45309] transition-colors text-xs font-bold uppercase tracking-wider">Free Estimate</a></li>
         </ul>
       </div>
     </div>
 
-    <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-[#e5e7eb] gap-4">
-      <div class="text-[8px] font-black uppercase tracking-[0.5em] text-slate-400">
+    <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-[#e5e7eb] gap-4 text-center">
+      <div class="text-[11px] font-bold uppercase tracking-[0.15em] text-[#4b5563]">
         © 2023 - 2026 N And J Remodeling LLC. All Rights Reserved.
       </div>
-      <div class="flex gap-8 text-[8px] font-black uppercase tracking-[0.5em] text-slate-400">
-        <a href="/" class="hover:text-[#b45309]">Home</a>
-        <a href="/residential" class="hover:text-[#b45309]">Residential</a>
-        <a href="/commercial" class="hover:text-[#b45309]">Commercial</a>
-        <a href="https://www.facebook.com/n.and.j.remodeling.llc" target="_blank" rel="noopener noreferrer" class="hover:text-[#b45309]">Facebook</a>
+      <div class="flex flex-wrap justify-center gap-6 text-[11px] font-bold uppercase tracking-[0.15em] text-[#4b5563]">
+        <a href="/" class="py-1 hover:text-[#b45309]">Home</a>
+        <a href="/residential" class="py-1 hover:text-[#b45309]">Residential</a>
+        <a href="/commercial" class="py-1 hover:text-[#b45309]">Commercial</a>
+        <a href="https://www.facebook.com/n.and.j.remodeling.llc" target="_blank" rel="noopener noreferrer" class="py-1 hover:text-[#b45309]">Facebook</a>
       </div>
     </div>
   </div>
 </footer>
+
+<!-- ═══════════════════════════ MOBILE STICKY BAR ═══════════════════════════ -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#e5e7eb] px-4 py-3 flex items-center gap-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)]">
+  <a href="tel:+15753660405" class="flex-1 min-h-[48px] bg-[#111827] text-white rounded-sm font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2">
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Call Now
+  </a>
+  <a href="#quote-form" class="flex-1 min-h-[48px] bg-[#b45309] hover:bg-[#92400e] text-white rounded-sm font-bold uppercase tracking-wider text-xs flex items-center justify-center">
+    Free Estimate
+  </a>
+</div>
 
 <script>
 (function () {
@@ -762,14 +805,14 @@
 
   /* ─────────── Navbar scroll state ─────────── */
   const navbar = document.getElementById('navbar');
-  const SCROLLED = ['bg-white/80', 'backdrop-blur-[20px]', 'border-b', 'border-[#e5e7eb]', 'py-4'];
+  const SCROLLED = ['bg-white/90', 'backdrop-blur-[20px]', 'border-b', 'border-[#e5e7eb]', 'py-3', 'md:py-4', 'shadow-sm'];
   function onScrollNav() {
     if (window.scrollY > 50) {
       navbar.classList.add.apply(navbar.classList, SCROLLED);
-      navbar.classList.remove('bg-transparent', 'py-8');
+      navbar.classList.remove('bg-transparent', 'py-4', 'md:py-8');
     } else {
       navbar.classList.remove.apply(navbar.classList, SCROLLED);
-      navbar.classList.add('bg-transparent', 'py-8');
+      navbar.classList.add('bg-transparent', 'py-4', 'md:py-8');
     }
   }
 
@@ -793,13 +836,20 @@
     link.addEventListener('click', function () { setMenu(false); });
   });
 
-  /* ─────────── Hero parallax ─────────── */
+  /* ─────────── Hero parallax (desktop only so mobile quote form stays visible) ─────────── */
   const heroSection = document.getElementById('hero');
   const heroImg = document.getElementById('hero-img');
   const heroContent = document.getElementById('hero-content');
   let ticking = false;
 
   function parallax() {
+    if (window.innerWidth < 1024) {
+      heroImg.style.transform = '';
+      heroContent.style.transform = '';
+      heroContent.style.opacity = '1';
+      ticking = false;
+      return;
+    }
     const h = heroSection.offsetHeight || 1;
     const p = Math.min(Math.max(window.scrollY / h, 0), 1);
     heroImg.style.transform = 'translateY(' + (p * 20) + '%)';
@@ -905,17 +955,17 @@
 
   document.getElementById('services-grid').innerHTML = SERVICES.map(function (s, i) {
     return '' +
-    '<div data-reveal="up" style="--reveal-delay:' + (i * 0.1) + 's" class="group relative aspect-[4/5] rounded-[20px] overflow-hidden border border-[#e5e7eb] bg-white hover:border-[#b45309] hover:shadow-2xl hover:-translate-y-2 cursor-pointer transition-all duration-500">' +
+    '<div data-reveal="up" style="--reveal-delay:' + (i * 0.1) + 's" class="group relative aspect-[4/3] sm:aspect-[4/5] rounded-[20px] overflow-hidden border border-[#e5e7eb] bg-white hover:border-[#b45309] hover:shadow-2xl md:hover:-translate-y-2 cursor-pointer transition-all duration-500">' +
       '<div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">' +
         '<div class="absolute inset-0 opacity-20" style="background-image:linear-gradient(to right,rgba(180,83,9,.03) 1px,transparent 1px),linear-gradient(to bottom,rgba(180,83,9,.03) 1px,transparent 1px);background-size:30px 30px;"></div>' +
         '<div class="shimmer-sweep absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-amber-500/5 to-transparent"></div>' +
       '</div>' +
-      '<img src="' + s.image + '" alt="' + s.title + '" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />' +
-      '<div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent z-10 opacity-75 group-hover:opacity-60 transition-opacity"></div>' +
-      '<div class="absolute inset-x-0 bottom-0 p-8 z-20">' +
-        '<div class="w-12 h-12 bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center rounded-xl mb-4 text-white group-hover:bg-[#b45309] transition-colors">' + svg(s.icon, 'w-6 h-6') + '</div>' +
-        '<h3 class="text-2xl font-bold text-white mb-2 tracking-tight uppercase">' + s.title + '</h3>' +
-        '<p class="text-white/85 text-sm leading-relaxed translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">' + s.description + '</p>' +
+      '<img src="' + s.image + '" alt="' + s.title + '" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 md:group-hover:scale-110" />' +
+      '<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent z-10 opacity-85 md:opacity-75 md:group-hover:opacity-65 transition-opacity"></div>' +
+      '<div class="absolute inset-x-0 bottom-0 p-6 sm:p-8 z-20">' +
+        '<div class="w-12 h-12 bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center rounded-xl mb-4 text-white group-hover:bg-[#b45309] transition-colors">' + svg(s.icon, 'w-6 h-6') + '</div>' +
+        '<h3 class="text-xl sm:text-2xl font-bold text-white mb-2 tracking-tight uppercase">' + s.title + '</h3>' +
+        '<p class="text-white/90 text-sm leading-relaxed translate-y-0 opacity-100 md:translate-y-4 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 transition-all duration-300">' + s.description + '</p>' +
       '</div>' +
     '</div>';
   }).join('');
@@ -932,17 +982,17 @@
 
   document.getElementById('projects-strip').innerHTML = PROJECTS.map(function (p, i) {
     return '' +
-    '<div class="relative group flex-grow transition-all w-full md:w-40 rounded-2xl overflow-hidden h-64 md:h-[500px] duration-700 md:hover:w-[600px] cursor-pointer border border-[#e5e7eb]">' +
-      '<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10 opacity-80 md:opacity-60 group-hover:opacity-90 transition-opacity"></div>' +
-      '<img class="h-full w-full object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-700" src="' + p.image + '" alt="' + p.title + '" />' +
-      '<div class="absolute inset-0 z-20 p-8 flex flex-col justify-end">' +
-        '<div class="translate-y-8 md:translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">' +
-          '<div class="text-[10px] font-black uppercase tracking-[0.4em] text-[#d97706] mb-2">' + p.location + '</div>' +
-          '<h3 class="text-2xl font-bold text-white tracking-tight uppercase">' + p.title + '</h3>' +
+    '<div class="relative group flex-grow transition-all w-full md:w-40 rounded-2xl overflow-hidden h-64 sm:h-72 md:h-[500px] duration-700 md:hover:w-[600px] cursor-pointer border border-[#e5e7eb]">' +
+      '<div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent z-10 opacity-85 md:opacity-60 md:group-hover:opacity-90 transition-opacity"></div>' +
+      '<img class="h-full w-full object-cover object-center grayscale-0 md:grayscale md:group-hover:grayscale-0 transition-all duration-700" src="' + p.image + '" alt="' + p.title + '" />' +
+      '<div class="absolute inset-0 z-20 p-6 sm:p-8 flex flex-col justify-end">' +
+        '<div class="translate-y-0 opacity-100 md:translate-y-12 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 transition-all duration-500">' +
+          '<div class="text-[11px] font-black uppercase tracking-[0.25em] text-[#f59e0b] mb-2">' + p.location + '</div>' +
+          '<h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight uppercase">' + p.title + '</h3>' +
         '</div>' +
       '</div>' +
-      '<div class="absolute top-8 left-8 z-20 pointer-events-none">' +
-        '<span class="text-xs font-black text-white/30 group-hover:text-white/60 transition-colors uppercase tracking-widest">0' + (i + 1) + '</span>' +
+      '<div class="absolute top-6 left-6 sm:top-8 sm:left-8 z-20 pointer-events-none">' +
+        '<span class="text-xs font-black text-white/60 md:text-white/30 md:group-hover:text-white/75 transition-colors uppercase tracking-widest">0' + (i + 1) + '</span>' +
       '</div>' +
     '</div>';
   }).join('');
